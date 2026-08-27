@@ -1,6 +1,7 @@
 # ESPHome USB HID Keyboard (esp32-s3)
 
-ESP32-S3 通过 TinyUSB 模拟 USB HID 键盘的外部组件（external component）。
+使用 ESP32-S3 实现的 usb 键盘，可用于远程控制，激活待机，解锁屏幕。
+
 esp-idf 框架下无需任何手工配置：`espressif/esp_tinyusb` 依赖和 TinyUSB
 sdkconfig 选项都由组件内部声明，`.h` / `.cpp` 会自动参与编译。
 
@@ -18,13 +19,13 @@ example/
 
 ## 快速开始（git 引用）
 
-把本仓库推到 GitHub（或任意 git 服务器）后，在别人的 ESPHome 配置里加一段：
+在 ESPHome 配置里加一段：
 
 ```yaml
 external_components:
   - source:
       type: git
-      url: https://github.com/<你的用户名>/<仓库名>
+      url: https://github.com/myml/esphome-usb_hid_keyboard
       ref: main
 
 # 激活组件，无需参数
@@ -94,25 +95,6 @@ external_components:
 usb_hid_keyboard:
   tinyusb_version: 2.1.1   # 可选，默认 2.1.1
 ```
-
-## 发布成独立仓库（推荐，方便别人引用）
-
-当前 `components/` 目录是自包含的，可以直接独立成仓：
-
-```bash
-# 方案一：直接发布当前整个仓库（引用时会拉取整个项目，也能用）
-git push origin main
-
-# 方案二：把 components/ 拷到新仓库，只发布组件本体
-mkdir usb-hid-keyboard-component && cd usb-hid-keyboard-component
-cp -r ../s3key/components .
-# 加上 README.md、example/、LICENSE 后
-git init && git add . && git commit -m "Extract USB HID keyboard component"
-git remote add origin <你的仓库地址>
-git push -u origin main
-```
-
-两种方式别人都可通过 `external_components` + `type: git` 引用。
 
 ## 公共 API
 
