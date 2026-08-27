@@ -1,0 +1,50 @@
+# 最小示例：ESP32-S3 USB HID 键盘
+#
+# 把这个文件放到你自己的配置目录后：
+#   1. 从 GitHub 引用组件（发布后），或本地引用（开发时）
+#   2. 在 YAML 里启用 usb_hid_keyboard:，其余什么都不用配
+#      （esp_tinyusb 依赖和 TinyUSB sdkconfig 都由组件内部声明）
+#   3. 通过 text 实体或任意 lambda 调用
+#      usb_hid::keyboard::type_text("...") 打字
+
+external_components:
+  # 通过 git 引用（发布到 GitHub 之后）：
+  # - source:
+  #     type: git
+  #     url: https://github.com/<你的用户名>/<仓库名>
+  #     ref: main
+  #
+  # 本地开发时，指向本仓库的 components/ 目录：
+  - source:
+      type: local
+      path: ../components
+
+# 激活 USB HID 键盘组件（无需任何参数）
+usb_hid_keyboard:
+
+esphome:
+  name: usb-keyboard
+  friendly_name: USB Keyboard
+  on_boot:
+    priority: 1000
+    then:
+      - lambda: |-
+          usb_hid::keyboard::setup();
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+logger:
+
+text:
+  - platform: template
+    name: "USB Keyboard Input"
+    id: usb_keyboard_input
+    mode: TEXT
+    optimistic: false
+    max_length: 64
+    set_action:
+      - lambda: |-
+          usb_hid::keyboard::type_text(x.c_str());
